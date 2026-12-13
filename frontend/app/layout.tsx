@@ -32,7 +32,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.FRONTEND_URL ||
+  "http://localhost:3000"
+).replace(/\/+$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -59,12 +63,22 @@ export const metadata: Metadata = {
     title: "FireClip: Clip every moment with AI and precision",
     description:
       "Self-hosted live stream & video clipping with virality scores, 11 caption styles, brand kits, and 1080p MP4 exports.",
+    images: [
+      {
+        url: `${siteUrl}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "FireClip: Clip every moment with AI and precision",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "FireClip: Clip every moment with AI and precision",
     description:
       "Turn Twitch, Kick, and YouTube live streams and long videos into captioned vertical Shorts, Reels, and TikToks.",
+    images: [`${siteUrl}/og-image.png`],
   },
   icons: {
     icon: [

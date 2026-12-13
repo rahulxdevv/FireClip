@@ -187,6 +187,7 @@ services:
         # API_CONTAINER_PORT; changing it triggers a web rebuild. The host is
         # the unique alias from the api service, not the generic "api".
         API_BASE_URL: http://fireclip-api:${API_CONTAINER_PORT:-8000}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-${FRONTEND_URL:-http://localhost:3000}}
     restart: unless-stopped
     deploy:
       resources:
