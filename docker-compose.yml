@@ -70,6 +70,10 @@ services:
       DATA_DIR: /data
       AUTO_MIGRATE: "false"
       ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@fireclip.app}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoClip2026!}
+      DEMO_NAME: ${DEMO_NAME:-Demo Creator}
       REQUIRE_EMAIL_VERIFICATION: ${REQUIRE_EMAIL_VERIFICATION:-false}
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
       SMTP_HOST: ${SMTP_HOST:-}

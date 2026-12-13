@@ -51,6 +51,7 @@ def seed_demo_account() -> None:
         workspace = Workspace(
             name="FireClip Demo",
             slug=f"fireclip-demo-{secrets.token_hex(3)}",
+            owner_id=user.id,
             plan="creator",
         )
         db.add(workspace)
