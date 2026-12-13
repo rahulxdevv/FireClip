@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import * as React from "react";
-import { Check, CreditCard, ExternalLink, Sparkles } from "lucide-react";
+import { Check, CreditCard, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/shared";
 import { Alert, Badge, Button, PageSkeleton, Panel, PanelHeader } from "@/components/ui";
 import { useApi } from "@/lib/hooks";
@@ -89,9 +89,7 @@ export default function BillingPage() {
                     : "Self-hosted, no payment provider connected"}
               </p>
             </div>
-            <span className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] bg-flame-500/12 text-flame-500">
-              <Sparkles className="h-4 w-4" />
-            </span>
+            <CreditCard className="h-4 w-4 text-faint" />
           </div>
           <ul className="mt-4 space-y-2 text-[12px] text-muted">
             {[

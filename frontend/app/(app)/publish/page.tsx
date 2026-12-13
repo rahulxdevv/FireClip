@@ -224,7 +224,7 @@ export default function PublishPage() {
 
         <div className="space-y-4">
           <Panel>
-            <div className="px-3 pt-1">
+            <div className="px-4 pb-3 pt-3">
               <Tabs
                 value={tab}
                 onValueChange={setTab}
@@ -244,7 +244,7 @@ export default function PublishPage() {
                 description="Publishing jobs you create will appear in this queue."
               />
             ) : (
-              <div className="divide-y divide-paper/6">
+              <div className="">
                 {filtered.map((job) => (
                   <div key={job.id} className="px-4 py-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">

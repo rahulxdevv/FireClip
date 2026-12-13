@@ -1,9 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The mark: one flame with a flame-shaped counter cut out of it, drawn on a 64
- * unit grid. The tip leans right and the counter sits low left, so the outline
- * still reads as fire at 16px where a thinner silhouette collapses into a comma.
+ * Geometric FireClip play-cut blade mark in #FF8A3D → #E05A14 orange squircle.
  */
 export function LogoMark({ className, size = 28 }: { className?: string; size?: number }) {
   return (
@@ -15,21 +13,48 @@ export function LogoMark({ className, size = 28 }: { className?: string; size?: 
       aria-label="FireClip"
       className={cn("shrink-0", className)}
     >
+      <defs>
+        <linearGradient id="fc-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF8A3D" />
+          <stop offset="100%" stopColor="#E05A14" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#fc-logo-grad)" />
       <path
-        d="M39 4.5C41 13.5 46 21 46 31.5C46 43.4 39.2 52.5 30.4 52.5C21.6 52.5 15 44.4 15 34.6C15 26 22 20.6 27 14.6C30.4 10.4 33.4 7.6 39 4.5ZM29.5 29C33 34 34.8 37.6 34.8 41.4C34.8 45 32.4 47.6 29.2 47.6C26 47.6 23.8 45 23.8 41.4C23.8 37.4 26.4 33.6 29.5 29Z"
-        fill="currentColor"
-        fillRule="evenodd"
+        d="M23 17.5C23 15.6 25.1 14.4 26.8 15.4L47.5 29.9C49 30.9 49 33.1 47.5 34.1L26.8 48.6C25.1 49.6 23 48.4 23 46.5V17.5Z"
+        fill="#111111"
+      />
+      <path
+        d="M15 22L23 28.5M15 42L23 35.5"
+        stroke="#111111"
+        strokeWidth="3.6"
+        strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function Logo({ className, size = 28 }: { className?: string; size?: number }) {
+export function Logo({
+  className,
+  size = 28,
+  variant = "auto",
+}: {
+  className?: string;
+  size?: number;
+  variant?: "auto" | "light" | "dark";
+}) {
+  const textClass =
+    variant === "light"
+      ? "text-[#F4F4F5]"
+      : variant === "dark"
+        ? "text-[#111111]"
+        : "text-paper";
+
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark size={size} className="text-flame-500" />
-      <span className="font-display text-[19px] font-semibold tracking-[-0.035em] text-paper">
-        fireclip<span className="text-flame-500">.</span>
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <LogoMark size={size} />
+      <span className={cn("font-display text-[19px] font-semibold tracking-[-0.035em]", textClass)}>
+        Fire<span className="text-[#F26E24]">Clip</span>
       </span>
     </span>
   );

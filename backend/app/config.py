@@ -118,6 +118,10 @@ class Settings:
     session_cookie: str = "fireclip_session"
     refresh_cookie: str = "fireclip_refresh"
     allow_registration: bool = _bool("ALLOW_REGISTRATION", True)
+    demo_mode: bool = _bool("DEMO_MODE", False)
+    demo_email: str = os.getenv("DEMO_EMAIL", "demo@fireclip.app")
+    demo_password: str = os.getenv("DEMO_PASSWORD", "DemoClip2026!")
+    demo_name: str = os.getenv("DEMO_NAME", "Demo Creator")
     require_email_verification: bool = _bool("REQUIRE_EMAIL_VERIFICATION", False)
     email_verification_hours: int = _int("EMAIL_VERIFICATION_HOURS", 48)
     password_reset_minutes: int = _int("PASSWORD_RESET_MINUTES", 60)

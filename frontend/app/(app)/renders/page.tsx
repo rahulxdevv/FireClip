@@ -72,7 +72,7 @@ export default function RendersPage() {
       {renders.error ? <Alert className="mb-4">{renders.error}</Alert> : null}
 
       <Panel>
-        <div className="px-3 pt-1">
+        <div className="px-4 pb-3 pt-3">
           <Tabs
             value={tab}
             onValueChange={setTab}
@@ -85,7 +85,7 @@ export default function RendersPage() {
         </div>
 
         {tab === "jobs" ? (
-          <div className="divide-y divide-paper/6">
+          <div className="">
             {(jobs.data || []).length === 0 ? (
               <EmptyState title="No pipeline jobs" description="Ingestion, transcription, analysis and render jobs appear here." />
             ) : (
@@ -122,7 +122,7 @@ export default function RendersPage() {
             }
           />
         ) : (
-          <div className="divide-y divide-paper/6">
+          <div className="">
             {(tab === "active" ? active : items).map((render) => (
               <div key={render.id} className="px-4 py-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-3">

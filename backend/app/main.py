@@ -36,7 +36,7 @@ from .routers import (
     workspaces,
 )
 from .scheduler import start_inline_scheduler, stop_scheduler
-from .seed import seed_builtin_caption_styles
+from .seed import seed_builtin_caption_styles, seed_demo_account
 
 log_level = os.getenv("LOG_LEVEL", "DEBUG" if settings.debug else "INFO").upper()
 logging.basicConfig(
@@ -54,6 +54,7 @@ async def lifespan(app: FastAPI):
     if settings.auto_migrate:
         init_db()
     seed_builtin_caption_styles()
+    seed_demo_account()
     load_tasks()
     queue_ready = False
     if settings.use_arq:

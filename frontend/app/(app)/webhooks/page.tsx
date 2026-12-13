@@ -204,7 +204,7 @@ export default function WebhooksPage() {
                   </Button>
                 </div>
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-paper/7 pt-3">
+              <div className="mt-3 flex flex-wrap items-center gap-2 pt-3">
                 <span className="text-[10.5px] text-faint">Signing secret</span>
                 <code className="min-w-0 flex-1 truncate rounded bg-ink-950 px-2 py-1 font-mono text-[10px] text-muted">
                   {endpoint.secret}
@@ -299,7 +299,7 @@ export default function WebhooksPage() {
             No deliveries recorded yet. Use Test to send one now.
           </p>
         ) : (
-          <div className="divide-y divide-paper/6 rounded-[var(--radius-control)] border border-paper/8">
+          <div className="rounded-[var(--radius-control)] border border-paper/8">
             {deliveries.map((delivery) => (
               <div key={delivery.id} className="flex flex-wrap items-center gap-2 px-3 py-2.5">
                 <Badge tone={delivery.ok ? "mint" : "rose"}>{delivery.status_code || "error"}</Badge>

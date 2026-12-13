@@ -1,46 +1,96 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { DM_Sans, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ToastViewport } from "@/components/toast";
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "FireClip | AI clipping, editing and publishing",
+    default: "FireClip — Clip every moment with AI and precision",
     template: "%s | FireClip",
   },
   description:
-    "FireClip turns long videos and streams into short-form clips with explainable AI highlights, captions, framing and one-click publishing.",
+    "Turn Twitch, Kick, and YouTube live streams and long videos into captioned vertical Shorts, Reels, and TikToks. Virality scores, 11 caption styles, brand kits, auto-posting, and campaigns.",
   applicationName: "FireClip",
+  keywords: [
+    "AI clip maker",
+    "live stream clipper",
+    "Twitch clip maker",
+    "Kick clip maker",
+    "YouTube Shorts generator",
+    "animated captions",
+    "vertical video editor",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "FireClip",
+    url: siteUrl,
+    title: "FireClip — Clip every moment with AI and precision",
+    description:
+      "Self-hosted live stream & video clipping with virality scores, 11 caption styles, brand kits, and 1080p MP4 exports.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FireClip — Clip every moment with AI and precision",
+    description:
+      "Turn Twitch, Kick, and YouTube live streams and long videos into captioned vertical Shorts, Reels, and TikToks.",
+  },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/icon.svg",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#07070c" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#F26E24",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
 
-const THEME_SCRIPT =
-  '(function(){var t=null;try{t=localStorage.getItem("fireclip-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;})();';
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={GeistSans.variable + " " + GeistMono.variable}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
-      <body className="min-h-screen bg-ink-950 text-paper antialiased">
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#111111] text-[#F4F4F5] antialiased">
         {children}
         <ToastViewport />
       </body>

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { Check, ChevronDown, Copy, MessageSquare, Pencil, Sparkles, X } from "lucide-react";
+import { Check, ChevronDown, Copy, FileText, MessageSquare, Pencil, X } from "lucide-react";
 import { Badge, Button, Dialog, ScoreRing, Skeleton, Textarea } from "@/components/ui";
 import { SignalBars } from "@/components/charts";
 import { api, errorMessage } from "@/lib/api";
@@ -213,7 +213,7 @@ export function ClipCard({
             <X className="h-3 w-3" /> Reject
           </Button>
           <Button size="sm" variant="ghost" onClick={openContent}>
-            <Sparkles className="h-3 w-3" /> Social copy
+            <FileText className="h-3 w-3" /> Social copy
           </Button>
           <Button
             size="sm"
@@ -280,7 +280,7 @@ export function ClipCard({
                     }
                   >
                     <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-flame-500/12 font-mono text-[9px] text-flame-400">
+                      <span className="flex h-5 w-5 items-center justify-center rounded bg-ink-800 font-mono text-[9px] text-muted">
                         {(comment.author_name || comment.author_email).slice(0, 2).toUpperCase()}
                       </span>
                       <span className="text-[11px] font-medium text-paper">

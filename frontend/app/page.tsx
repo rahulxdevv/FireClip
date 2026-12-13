@@ -1,484 +1,497 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import Avatar from "boring-avatars";
 import {
-  ArrowRight,
+  ArrowUpRight,
   CalendarClock,
-  Captions,
-  Crop,
-  Film,
+  Check,
+  ChevronDown,
+  Clapperboard,
   Flame,
-  Play,
-  Server,
-  Sparkles,
-  Users,
+  Link2,
+  Megaphone,
+  Radio,
+  Scissors,
+  Type,
+  Zap,
 } from "lucide-react";
+import { FaInstagram, FaTiktok, FaTwitch, FaYoutube } from "react-icons/fa6";
+import { SiKick } from "react-icons/si";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { MarketingFooter } from "@/components/marketing-shell";
 
-const NAV_LINKS = [
-  { href: "#product", label: "Product" },
-  { href: "#features", label: "Features" },
-  { href: "#how", label: "How it works" },
-  { href: "/docs", label: "Docs" },
-];
-
-const CLIPS = [
+const ARC_CARDS = [
   {
-    title: "Audience growth",
-    caption: ["the one thing ", "nobody", " tells you"],
-    time: "04:12-04:54",
-    score: 87,
-    tag: "Strong hook",
+    id: "score",
+    angle: "-rotate-6 translate-y-6 scale-[0.9] opacity-90",
+    bg: "bg-[#181818] text-white ring-1 ring-white/10",
+    hidden: "hidden xl:flex",
+    content: (
+      <div className="flex h-full flex-col justify-between p-4">
+        <span className="text-[11px] font-medium text-[#A1A1AA]">Virality Score</span>
+        <div className="flex h-16 items-end gap-1.5">
+          {[35, 55, 42, 78, 65, 96, 82].map((h, i) => (
+            <span
+              key={i}
+              className={`flex-1 rounded-t-sm ${i === 5 ? "bg-[#F26E24]" : "bg-white/15"}`}
+              style={{ height: `${h}%` }}
+            />
+          ))}
+        </div>
+        <span className="font-mono text-[13px] font-semibold text-white">96 / 100 peak</span>
+      </div>
+    ),
   },
   {
-    title: "The wrong moment",
-    caption: ["why creators quit at the ", "wrong", " moment"],
-    time: "12:30-13:08",
-    score: 79,
-    tag: "Story payoff",
+    id: "live",
+    angle: "-rotate-3 translate-y-2 scale-[0.95]",
+    bg: "bg-[#181818] text-white ring-1 ring-white/10",
+    hidden: "hidden md:flex",
+    content: (
+      <div className="flex h-full flex-col justify-between p-4">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#FF6B6B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B6B] animate-live-dot" />
+            Live buffer
+          </span>
+          <span className="font-mono text-[10px] text-[#71717A]">24/7</span>
+        </div>
+        <div className="space-y-2">
+          <div className="h-1.5 w-full rounded-full bg-white/10"><div className="h-1.5 w-4/5 rounded-full bg-[#F26E24]" /></div>
+          <div className="h-1.5 w-full rounded-full bg-white/10"><div className="h-1.5 w-3/5 rounded-full bg-[#34D399]" /></div>
+          <div className="h-1.5 w-full rounded-full bg-white/10"><div className="h-1.5 w-11/12 rounded-full bg-[#FF9A56]" /></div>
+        </div>
+        <span className="text-[11px] text-[#A1A1AA]">Loudness + chat spikes</span>
+      </div>
+    ),
   },
   {
-    title: "One changed line",
-    caption: ["retention doubled after ", "one line", ""],
-    time: "21:05-21:36",
-    score: 74,
-    tag: "Concrete result",
+    id: "center",
+    angle: "rotate-0 translate-y-0 scale-100",
+    bg: "bg-[#F26E24] text-[#111111]",
+    hidden: "flex",
+    content: (
+      <div className="flex h-full flex-col justify-between p-5">
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-[#F26E24]">
+          <Scissors className="h-3.5 w-3.5" />
+        </span>
+        <p className="font-display text-[17px] font-semibold leading-snug tracking-[-0.02em]">
+          Clips built from audio peaks, chat bursts, and hooks
+        </p>
+        <span className="font-mono text-[11px] font-semibold text-[#111111]/75">9:16 · 1080p MP4</span>
+      </div>
+    ),
+  },
+  {
+    id: "caption",
+    angle: "rotate-3 translate-y-2 scale-[0.95]",
+    bg: "bg-[#181818] text-white ring-1 ring-white/10",
+    hidden: "hidden md:flex",
+    content: (
+      <div className="flex h-full flex-col justify-between p-4 text-center">
+        <span className="self-start rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-[#D4D4D8]">
+          Bounce style
+        </span>
+        <p className="text-[16px] font-bold uppercase leading-tight tracking-tight">
+          HE JUST <span className="rounded bg-[#F26E24] px-1.5 text-[#111111]">WON</span> IT
+        </p>
+        <span className="text-[11px] text-[#A1A1AA]">11 ready-made presets</span>
+      </div>
+    ),
+  },
+  {
+    id: "export",
+    angle: "rotate-6 translate-y-6 scale-[0.9] opacity-90",
+    bg: "bg-[#181818] text-white ring-1 ring-white/10",
+    hidden: "hidden xl:flex",
+    content: (
+      <div className="flex h-full flex-col justify-between p-4">
+        <span className="text-[11px] font-medium text-[#A1A1AA]">Export queue</span>
+        <p className="font-mono text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-white">
+          1080p
+        </p>
+        <span className="text-[11px] font-medium text-[#34D399]">Zero watermarks</span>
+      </div>
+    ),
   },
 ];
 
 const FEATURES = [
-  {
-    icon: Flame,
-    title: "Find the moment",
-    body: "Twelve transcript signals, one score, and a written reason for every pick.",
-  },
-  {
-    icon: Captions,
-    title: "Frame and caption",
-    body: "Subject aware 9:16 framing with word level captions you can restyle in seconds.",
-  },
-  {
-    icon: CalendarClock,
-    title: "Publish on schedule",
-    body: "Queue an export to a connected account, or hand the link to your client.",
-  },
+  { icon: Radio, title: "Live stream clipping", desc: "Monitor public Twitch, Kick, and YouTube channels and capture highlights while live." },
+  { icon: Flame, title: "Virality scoring", desc: "Every clip gets a 0–100 score and a plain-English reason so picks are easy to audit." },
+  { icon: Type, title: "11 caption styles", desc: "Bounce, Hype, Clean, Box, Fill, One word, Minimal, Full screen, Podcast split, Stand-up, Cam on top." },
+  { icon: Clapperboard, title: "Timeline editor", desc: "Trim start and end points, adjust framing, rewrite hooks, and re-render for free." },
+  { icon: CalendarClock, title: "Auto post & schedule", desc: "Space finished vertical clips across YouTube Shorts, Instagram Reels, and TikTok." },
+  { icon: Megaphone, title: "Campaign automation", desc: "Apply campaign watermarks, logos, mentions, and #ad tags per streamer automatically." },
 ];
 
-const STEPS = [
-  {
-    number: "01",
-    title: "Drop in the long version",
-    body: "Upload a file or paste a YouTube, Twitch or Kick link.",
-  },
-  {
-    number: "02",
-    title: "Review what it found",
-    body: "Each clip arrives with its score, its reason and its transcript range.",
-  },
-  {
-    number: "03",
-    title: "Render and ship",
-    body: "Style the captions, export the presets you need, schedule the post.",
-  },
+const FAQ_ITEMS = [
+  { q: "Which video sources are supported?", a: "Paste public YouTube, Twitch, or Kick URLs, or upload local MP4, MOV, MKV, WebM, and audio files directly." },
+  { q: "Do I need a paid AI key?", a: "No. FireClip includes an offline transcript scorer and Whisper transcription. Connect OpenAI, Anthropic, Gemini, Groq, or Ollama anytime." },
+  { q: "Are re-renders free?", a: "Yes. Changing trims, captions, hooks, or layouts and re-rendering never costs extra." },
+  { q: "Can I self-host everything?", a: "Yes. Run locally with Python, Node, and FFmpeg or deploy with the included Docker Compose stack." },
 ];
 
-const SIGNAL_HEIGHTS = [38, 52, 30, 64, 44, 72, 58, 36, 61, 47, 70, 55, 33, 66, 49, 74, 42, 58, 63, 39];
+export default function HomePage() {
+  const router = useRouter();
+  const [url, setUrl] = useState("");
+  const [yearly, setYearly] = useState(true);
 
-export default function LandingPage() {
-  return (
-    <div className="sheet min-h-screen">
-      <SiteHeader />
-      <main>
-        <Hero />
-        <Features />
-        <Steps />
-      </main>
-      <SiteFooter />
-    </div>
-  );
-}
-
-function Wordmark() {
-  return <Logo size={24} />;
-}
-
-function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  function handleQuickClip(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = url.trim();
+    router.push(trimmed ? `/upload?tab=url&url=${encodeURIComponent(trimmed)}` : "/register");
+  }
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
-      <div
-        className={
-          "mk-nav relative mx-auto flex h-[58px] w-full max-w-[1080px] items-center gap-3 rounded-full px-3 transition-shadow duration-300 sm:px-4 " +
-          (scrolled ? "shadow-[var(--mk-nav-shadow)]" : "shadow-none")
-        }
-      >
-        <Link href="/" aria-label="FireClip home" className="shrink-0">
-          <Wordmark />
-        </Link>
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-2 text-[13px] font-medium text-ash transition-colors hover:bg-cream hover:text-night"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle tone="marketing" />
-          <Link
-            href="/login"
-            className="hidden rounded-full px-3 py-2 text-[13px] font-medium text-ash transition-colors hover:text-night sm:inline-flex"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mk-solid)] px-4 text-[13px] font-semibold text-[var(--mk-solid-fg)] transition-opacity hover:opacity-90"
-          >
-            Get started
-            <ArrowRight className="hidden h-3.5 w-3.5 sm:block" />
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
+    <div className="min-h-screen bg-[#111111] text-[#F4F4F5]">
+      {/* HERO SLAB with generated warm golden-amber/orange atmospheric clouds */}
+      <div className="mx-auto max-w-[1400px] px-3 pt-3 sm:px-5 sm:pt-5">
+        <section className="relative overflow-hidden rounded-[28px] bg-[#141210] px-6 pb-14 pt-5 sm:px-10 sm:pb-16">
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-90"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111111]/75 via-[#111111]/35 to-[#111111]/70"
+          />
 
-function Hero() {
-  return (
-    <section className="relative isolate overflow-hidden pb-16 pt-16 sm:pb-24 sm:pt-24">
-      <div aria-hidden className="mk-hero pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
-      <div className="relative mx-auto w-full max-w-[1120px] px-5 sm:px-6">
-        <div className="mx-auto max-w-[860px] text-center">
-          <h1 className="text-[44px] font-semibold leading-[1.02] tracking-[-0.05em] text-night sm:text-[64px] lg:text-[76px]">
-            Turn long videos into
-            <span className="block text-ash">clips worth watching.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-[54ch] text-[15.5px] leading-relaxed text-ash sm:text-[17px]">
-            FireClip reads the whole recording, finds the moments that carry, frames them for vertical,
-            captions every word and schedules the post.
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-            <Link
-              href="/register"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-flame-600 px-6 text-[14.5px] font-semibold text-white transition-colors hover:bg-flame-500 sm:w-auto"
-            >
-              Get started
-              <ArrowRight className="h-4 w-4" />
+          {/* Inside-Hero Navbar */}
+          <header className="relative z-10 mx-auto flex max-w-[1200px] items-center justify-between gap-4">
+            <Link href="/" className="shrink-0">
+              <Logo size={28} variant="light" />
             </Link>
-            <a
-              href="#how"
-              className="mk-pill inline-flex h-12 w-full items-center justify-center gap-2 px-6 text-[14.5px] font-semibold transition-colors hover:border-[var(--mk-line-strong)] sm:w-auto"
-            >
-              <Play className="h-4 w-4" />
-              See how it works
-            </a>
-          </div>
-          <p className="mt-4 text-[12.5px] text-faint">
-            Self-hosted · No watermarks · Every pick explained
-          </p>
-        </div>
-        <ProductFrame />
-      </div>
-    </section>
-  );
-}
-
-function ProductFrame() {
-  const points = SIGNAL_HEIGHTS.map(
-    (value, index) =>
-      (index / (SIGNAL_HEIGHTS.length - 1)) * 120 + "," + (24 - (value / 100) * 20),
-  ).join(" L ");
-
-  return (
-    <div className="relative mx-auto mt-14 max-w-[1040px] sm:mt-20">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-16 -bottom-8 h-24 rounded-[50%] bg-flame-500/20 blur-3xl"
-      />
-      <div className="relative rounded-[28px] border border-[var(--mk-line)] bg-[var(--mk-card)] p-1.5 shadow-[var(--mk-frame-shadow)] sm:p-2">
-        <div className="overflow-hidden rounded-[21px] border border-hair">
-          <div className="flex h-11 items-center gap-2 border-b border-hair bg-[var(--mk-bg-soft)] px-4">
-            <span className="flex gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[var(--mk-line-strong)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--mk-line-strong)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--mk-line-strong)]" />
-            </span>
-            <span className="ml-3 text-[11.5px] font-medium text-ash">Clip discovery</span>
-            <span className="ml-auto hidden rounded-full bg-mist px-2.5 py-1 text-[10.5px] font-medium text-flame-600 sm:block">
-              6 clips found
-            </span>
-          </div>
-          <div className="grid bg-[var(--mk-card)] sm:grid-cols-[184px_1fr]">
-            <div className="hidden flex-col gap-1 border-r border-hair p-3 sm:flex">
-              {["Overview", "Transcript", "Highlights", "Captions", "Framing", "Publish"].map((label) => {
-                const active = label === "Highlights";
-                return (
-                  <span
-                    key={label}
-                    className={
-                      "flex items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-[12px] " +
-                      (active ? "bg-cream font-medium text-night" : "text-ash")
-                    }
-                  >
-                    <span className={"h-1 w-1 rounded-full " + (active ? "bg-flame-500" : "bg-[var(--mk-line-strong)]")} />
-                    {label}
-                  </span>
-                );
-              })}
+            <nav className="hidden items-center gap-7 text-[12.5px] font-medium uppercase tracking-[0.06em] text-white/85 md:flex">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <Link href="/#features" className="hover:text-white">Features</Link>
+              <Link href="/tools" className="hover:text-white">Tools</Link>
+              <Link href="/pricing" className="hover:text-white">Pricing</Link>
+            </nav>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/login"
+                className="hidden text-[12.5px] font-medium uppercase tracking-[0.05em] text-white/90 hover:text-white sm:inline"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="btn-3d-primary inline-flex h-9 items-center justify-center rounded-full px-5 text-[12px] font-bold uppercase tracking-[0.04em]"
+              >
+                Get started
+              </Link>
             </div>
-            <div className="p-3 sm:p-4">
-              <div className="mb-3 flex items-center gap-2.5 rounded-[12px] border border-hair bg-[var(--mk-bg-soft)] px-3 py-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-mist text-flame-600">
-                  <Film className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-[12.5px] font-semibold text-night">The Long Game, Episode 41</p>
-                  <p className="text-[10.5px] text-faint">54:12, podcast, English</p>
-                </div>
-                <span className="ml-auto hidden rounded-[8px] border border-hair px-2 py-0.5 text-[10px] text-ash sm:block">
-                  9:16
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {CLIPS.map((clip, index) => (
-                  <figure key={clip.title} className={index === 2 ? "hidden min-w-0 sm:block" : "min-w-0"}>
-                    <div className="relative aspect-[9/16] overflow-hidden rounded-[12px] bg-[radial-gradient(90%_70%_at_50%_10%,#3b2f7d_0%,#1a1533_55%,#0a0912_100%)]">
-                      <span
-                        aria-hidden
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            "radial-gradient(110% 60% at 76% 12%, rgba(111,92,252,0.5), rgba(10,9,18,0) 68%)",
-                        }}
-                      />
-                      <span className="absolute left-1/2 top-[40%] flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur">
-                        <Play className="h-2.5 w-2.5 translate-x-[1px]" fill="currentColor" />
-                      </span>
-                      <span className="absolute inset-x-2 top-2 flex items-start justify-between gap-1">
-                        <span className="rounded-full bg-black/45 px-1.5 py-0.5 text-[8.5px] text-white/75">
-                          {clip.tag}
-                        </span>
-                        <span className="flex h-6 min-w-6 items-center justify-center rounded-full border border-white/15 bg-black/40 px-1 text-[9px] font-semibold text-white">
-                          {clip.score}
-                        </span>
-                      </span>
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-2 pb-2.5 pt-8">
-                        <span className="block text-[10px] font-semibold leading-snug text-white">
-                          {clip.caption[0]}
-                          <span className="rounded-[3px] bg-flame-500 px-[3px] text-white">{clip.caption[1]}</span>
-                          {clip.caption[2]}
-                        </span>
-                        <span className="mt-1 block text-[8.5px] text-white/55">{clip.time}</span>
-                      </span>
-                    </div>
-                    <figcaption className="mt-2 flex items-center justify-between gap-2">
-                      <span className="truncate text-[10px] text-ash">{clip.title}</span>
-                      <span className="shrink-0 text-[10px] font-medium text-flame-600">{clip.score}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              <div className="mt-3 flex items-center gap-2.5 rounded-[12px] border border-hair bg-[var(--mk-bg-soft)] px-3 py-2">
-                <span className="text-[10px] text-faint">Signals</span>
-                <svg viewBox="0 0 120 24" preserveAspectRatio="none" className="h-8 flex-1" aria-hidden>
-                  <defs>
-                    <linearGradient id="signal-fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#6f5cfc" stopOpacity="0.32" />
-                      <stop offset="100%" stopColor="#6f5cfc" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path d={"M " + points + " L 120 24 L 0 24 Z"} fill="url(#signal-fill)" />
-                  <path
-                    d={"M " + points}
-                    fill="none"
-                    stroke="#6f5cfc"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+          </header>
 
-function Features() {
-  return (
-    <section id="product" className="mx-auto w-full max-w-[1120px] scroll-mt-28 px-5 py-20 sm:px-6 sm:py-28">
-      <div id="features" className="mx-auto max-w-2xl scroll-mt-28 text-center">
-        <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-night sm:text-[46px]">
-          Everything after the upload.
-        </h2>
-        <p className="mx-auto mt-4 max-w-[48ch] text-[14.5px] leading-relaxed text-ash">
-          Three jobs, done in one workspace: choose the clip, make it look right, put it out.
-        </p>
-      </div>
-      <div className="mt-12 grid gap-4 lg:grid-cols-3">
-        <FeatureCard feature={FEATURES[0]}>
-          <div className="space-y-2.5">
-            {[
-              ["Audience growth", 87],
-              ["The wrong moment", 79],
-              ["One changed line", 74],
-            ].map(([label, score]) => (
-              <div key={String(label)} className="flex items-center gap-3 rounded-[12px] border border-hair bg-[var(--mk-card)] px-3 py-2.5">
-                <span className="w-7 text-center text-[12px] font-semibold text-flame-600">{score}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12px] font-medium text-night">{label}</span>
-                  <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-[var(--mk-line)]">
-                    <span
-                      className="block h-full rounded-full bg-flame-500"
-                      style={{ width: String(score) + "%" }}
-                    />
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </FeatureCard>
-        <FeatureCard feature={FEATURES[1]}>
-          <div className="flex items-center justify-center gap-3">
-            <div className="relative aspect-[9/16] w-[116px] overflow-hidden rounded-[14px] border border-[var(--mk-line-strong)] bg-[radial-gradient(90%_70%_at_50%_10%,#3b2f7d_0%,#1a1533_55%,#0a0912_100%)]">
-              <span className="absolute inset-x-2 bottom-3 text-center text-[10px] font-semibold leading-snug text-white">
-                retention doubled after
-                <br />
-                <span className="rounded-[3px] bg-flame-500 px-1">one line</span>
-              </span>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              {["Bold", "Karaoke", "Box", "Outline"].map((style, index) => (
-                <span
-                  key={style}
-                  className={
-                    "rounded-full px-2.5 py-1 text-[10.5px] font-medium " +
-                    (index === 1 ? "bg-flame-500 text-white" : "border border-hair bg-[var(--mk-card)] text-ash")
-                  }
-                >
-                  {style}
-                </span>
-              ))}
-            </div>
-          </div>
-        </FeatureCard>
-        <FeatureCard feature={FEATURES[2]}>
-          <div className="space-y-2">
-            {[
-              ["YouTube Shorts", "Today, 18:30"],
-              ["Instagram Reels", "Tomorrow, 09:00"],
-              ["TikTok", "Tomorrow, 14:15"],
-            ].map(([platform, time]) => (
-              <div key={platform} className="flex items-center gap-2.5 rounded-[12px] border border-hair bg-[var(--mk-card)] px-3 py-2.5">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-mist text-flame-600">
-                  <CalendarClock className="h-3 w-3" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12px] font-medium text-night">{platform}</span>
-                  <span className="block text-[10.5px] text-faint">{time}</span>
-                </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-              </div>
-            ))}
-          </div>
-        </FeatureCard>
-      </div>
-      <div className="mt-14 grid gap-x-8 gap-y-7 border-t border-hair pt-10 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { icon: Sparkles, title: "Explained picks", body: "Score, signals and a reason for every candidate." },
-          { icon: Crop, title: "Subject framing", body: "9:16, 1:1, 4:5 and 16:9 with face detection." },
-          { icon: Users, title: "Review built in", body: "Comments, approvals and roles per workspace." },
-          { icon: Server, title: "Your infrastructure", body: "Compose it, own the storage and the keys." },
-        ].map((item) => (
-          <div key={item.title}>
-            <item.icon className="h-4 w-4 text-flame-600" />
-            <h3 className="mt-3 text-[14px] font-semibold text-night">{item.title}</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-ash">{item.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function FeatureCard({ feature, children }: { feature: (typeof FEATURES)[number]; children: React.ReactNode }) {
-  return (
-    <article className="mk-card flex flex-col p-5">
-      <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-[11px] bg-mist text-flame-600">
-        <feature.icon className="h-4 w-4" />
-      </div>
-      <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-night">{feature.title}</h3>
-      <p className="mb-4 mt-1.5 text-[13px] leading-relaxed text-ash">{feature.body}</p>
-      <div className="mt-auto">{children}</div>
-    </article>
-  );
-}
-
-function Steps() {
-  return (
-    <section id="how" className="scroll-mt-28 border-y border-hair bg-[var(--mk-bg-soft)] py-20 sm:py-28">
-      <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-night sm:text-[42px]">
-              Three steps, one loop.
-            </h2>
-            <p className="mt-4 max-w-[34ch] text-[14.5px] leading-relaxed text-ash">
-              No timelines to learn, no settings to memorise. FireClip proposes, you decide.
+          {/* Centered Headline + Subhead + Actions */}
+          <div className="relative z-10 mx-auto mt-14 max-w-[780px] text-center sm:mt-20">
+            <h1 className="font-display text-[clamp(38px,5.8vw,68px)] font-medium leading-[1.04] tracking-[-0.04em] text-white">
+              Clip every moment with
+              <br />
+              AI and precision
+            </h1>
+            <p className="mx-auto mt-5 max-w-[500px] text-[15px] leading-relaxed text-white/80">
+              Turn long Twitch, Kick, and YouTube streams into captioned vertical shorts with auditable virality scores and instant scheduling.
             </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/dashboard"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-white/10 px-6 text-[12.5px] font-semibold uppercase tracking-[0.05em] text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                Open studio
+              </Link>
+              <Link
+                href="/register"
+                className="btn-3d-primary inline-flex h-11 items-center gap-2 rounded-full py-1 pl-5 pr-1.5 text-[12.5px] font-bold uppercase tracking-[0.04em]"
+              >
+                Get started
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#111111] text-[#F26E24]">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </div>
           </div>
-          <div className="grid gap-8 sm:grid-cols-3 sm:gap-6">
-            {STEPS.map((step) => (
-              <div key={step.number} className="border-t border-[var(--mk-line-strong)] pt-5">
-                <span className="font-mono text-[11.5px] font-medium text-flame-600">{step.number}</span>
-                <h3 className="mt-3 text-[16px] font-semibold tracking-[-0.02em] text-night">{step.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-ash">{step.body}</p>
+
+          {/* Curved Pure-Code 3D Card Arc */}
+          <div className="relative z-10 mx-auto mt-14 flex max-w-[1160px] items-center justify-center gap-3 sm:gap-4">
+            {ARC_CARDS.map((card) => (
+              <div
+                key={card.id}
+                className={`${card.hidden} ${card.angle} ${card.bg} h-[185px] w-[205px] shrink-0 flex-col overflow-hidden rounded-[20px] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.65)]`}
+              >
+                {card.content}
+              </div>
+            ))}
+          </div>
+
+          <p className="relative z-10 mt-8 text-center text-[12.5px] font-medium text-white/75">
+            Self-hosted · Zero watermarks · Free re-renders · Bring your own AI keys
+          </p>
+        </section>
+      </div>
+
+      {/* PLATFORM LOGO STRIP */}
+      <section className="py-10">
+        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-10 gap-y-4 px-6 text-[13.5px] font-medium text-[#71717A]">
+          <span className="inline-flex items-center gap-2 text-[#A1A1AA]"><FaYoutube className="h-4 w-4 text-[#FF0000]" /> YouTube Shorts</span>
+          <span className="inline-flex items-center gap-2 text-[#A1A1AA]"><FaTwitch className="h-4 w-4 text-[#9146FF]" /> Twitch Live</span>
+          <span className="inline-flex items-center gap-2 text-[#A1A1AA]"><SiKick className="h-4 w-4 text-[#53FC18]" /> Kick Streams</span>
+          <span className="inline-flex items-center gap-2 text-[#A1A1AA]"><FaInstagram className="h-4 w-4 text-[#E4405F]" /> Instagram Reels</span>
+          <span className="inline-flex items-center gap-2 text-[#A1A1AA]"><FaTiktok className="h-3.5 w-3.5 text-white" /> TikTok</span>
+        </div>
+      </section>
+
+      {/* EDITORIAL STATEMENT + BENTO STATS (Cohesive Charcoal + Orange) */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[1160px] px-6">
+          <div className="mx-auto max-w-[780px] text-center">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#71717A]">
+              • Built for creators
+            </p>
+            <h2 className="mt-4 font-display text-[clamp(30px,4.4vw,52px)] font-medium leading-[1.12] tracking-[-0.035em] text-white">
+              A clipping studio built to cut{" "}
+              <span className="mx-1 inline-flex h-10 w-10 -translate-y-1 items-center justify-center rounded-full bg-[#F26E24] text-[#111111] align-middle">
+                <Scissors className="h-5 w-5" />
+              </span>{" "}
+              faster{" "}
+              <span className="text-[#71717A]">
+                and{" "}
+                <span className="mx-1 inline-flex h-10 w-10 -translate-y-1 items-center justify-center rounded-full bg-[#262626] text-[#F26E24] align-middle">
+                  <Zap className="h-5 w-5" />
+                </span>{" "}
+                post everywhere
+              </span>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-4 md:grid-cols-3">
+            {/* Left Orange Card */}
+            <div className="flex flex-col justify-between rounded-[22px] bg-[#F26E24] p-6 text-[#111111]">
+              <div className="flex items-center justify-between">
+                <span className="text-[13px] font-bold uppercase tracking-[0.04em]">
+                  Brand kits
+                </span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-[#F26E24]">
+                  <Type className="h-4 w-4" />
+                </span>
+              </div>
+              <div className="mt-16 rounded-[18px] bg-[#111111] p-5 text-white">
+                <p className="font-mono text-[40px] font-semibold leading-none tracking-[-0.03em]">
+                  11+
+                </p>
+                <p className="mt-2 text-[13px] leading-snug text-[#A1A1AA]">
+                  Ready-made caption styles and vertical framing layouts built in.
+                </p>
+              </div>
+            </div>
+
+            {/* Middle Matte Dark Card */}
+            <div className="flex flex-col justify-between rounded-[22px] bg-[#1C1C1C] p-6">
+              <div>
+                <p className="text-[12.5px] font-medium text-[#A1A1AA]">Clean output quality</p>
+                <p className="mt-2 font-mono text-[40px] font-semibold leading-none tracking-[-0.03em] text-white">
+                  100%
+                </p>
+              </div>
+              <div className="mt-14">
+                <div className="flex -space-x-2">
+                  {["kai", "mira", "alex", "sara"].map((name) => (
+                    <span key={name} className="overflow-hidden rounded-full ring-2 ring-[#1C1C1C]">
+                      <Avatar
+                        size={36}
+                        name={name}
+                        variant="beam"
+                        colors={["#3B4A54", "#6B8F71", "#D4A373", "#8D99AE", "#E9D8A6"]}
+                      />
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 text-[13.5px] leading-relaxed text-[#A1A1AA]">
+                  Watermark-free 1080p vertical MP4s with free re-renders after every trim, hook, or caption change.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Stacked Warm Off-White + Charcoal Cards */}
+            <div className="flex flex-col gap-4">
+              <div className="flex-1 rounded-[22px] bg-[#F4F4F5] p-6 text-[#111111]">
+                <p className="text-[12.5px] font-semibold text-[#52525B]">Virality Scoring</p>
+                <p className="mt-2 font-mono text-[40px] font-semibold leading-none tracking-[-0.03em]">
+                  0–100
+                </p>
+                <p className="mt-6 text-[13px] leading-snug text-[#52525B]">
+                  Every candidate moment ships with its score and a written reason you can audit.
+                </p>
+              </div>
+              <div className="flex items-center justify-between rounded-[18px] bg-[#181818] px-6 py-5">
+                <span className="text-[13px] text-[#A1A1AA]">Platforms</span>
+                <span className="font-mono text-[24px] font-semibold text-[#F26E24]">3+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK PASTE LINK BAR (zero harsh rectangular outline) */}
+      <section className="py-6">
+        <div className="mx-auto max-w-[780px] px-6">
+          <form
+            onSubmit={handleQuickClip}
+            className="flex flex-col gap-2 rounded-[18px] bg-[#1A1A1A] p-2 transition-shadow focus-within:ring-1 focus-within:ring-[#F26E24]/50 sm:flex-row sm:items-center sm:rounded-full"
+          >
+            <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-2">
+              <Link2 className="h-4 w-4 shrink-0 text-[#71717A]" />
+              <input
+                type="url"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="Paste a YouTube, Twitch, or Kick video link"
+                className="min-w-0 flex-1 bg-transparent text-[14.5px] text-white outline-none focus:outline-none focus-visible:outline-none placeholder:text-[#71717A]"
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn-3d-primary inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[13.5px] font-semibold"
+            >
+              <Scissors className="h-4 w-4" />
+              Make clips
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* FEATURES GRID */}
+      <section id="features" className="py-20">
+        <div className="mx-auto max-w-[1160px] px-6">
+          <div className="max-w-[540px]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F26E24]">
+              Capabilities
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(28px,3.6vw,42px)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
+              Everything from raw stream to scheduled post
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div key={f.title} className="rounded-[18px] bg-[#181818] p-6 transition-colors hover:bg-[#1F1F1F]">
+                  <Icon className="h-5 w-5 text-[#A1A1AA]" />
+                  <h3 className="mt-5 text-[16.5px] font-semibold text-white">{f.title}</h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#8E8E93]">{f.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section className="py-20">
+        <div className="mx-auto max-w-[1160px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F26E24]">
+                Pricing
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(28px,3.4vw,42px)] font-medium tracking-[-0.03em] text-white">
+                Self-host free, or scale on cloud
+              </h2>
+            </div>
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#1C1C1C] p-1">
+              <button
+                type="button"
+                onClick={() => setYearly(false)}
+                className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium ${!yearly ? "bg-[#2E2E2E] text-white" : "text-[#A1A1AA]"}`}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setYearly(true)}
+                className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium ${yearly ? "bg-[#F26E24] text-[#111111]" : "text-[#A1A1AA]"}`}
+              >
+                Yearly · -50%
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: "Free", price: "$0", note: "Self-hosted forever", items: ["11 caption styles", "No watermarks", "Offline scorer"] },
+              { name: "Starter", price: yearly ? "$6" : "$9", note: "600 credits / mo", items: ["Up to 2 h video", "Free re-renders", "1-month rollover"] },
+              { name: "Creator", price: yearly ? "$9.50" : "$19", note: "1,500 credits / mo", items: ["1 live stream 24/7", "Auto post queue", "3 brand kits"], featured: true },
+              { name: "Pro", price: yearly ? "$19.50" : "$39", note: "4,000 credits / mo", items: ["3 live streams", "Campaign rules", "Unlimited brand kits"] },
+            ].map((plan) => (
+              <div
+                key={plan.name}
+                className={`flex flex-col rounded-[20px] p-6 ${
+                  plan.featured ? "bg-[#F26E24] text-[#111111]" : "bg-[#181818] text-white"
+                }`}
+              >
+                <p className="text-[15px] font-semibold">{plan.name}</p>
+                <p className="mt-3 font-mono text-[36px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
+                  {plan.price}
+                  <span className={`font-sans text-[13px] font-normal ${plan.featured ? "text-[#111111]/70" : "text-[#8E8E93]"}`}>
+                    /mo
+                  </span>
+                </p>
+                <p className={`mt-1.5 text-[12.5px] ${plan.featured ? "text-[#111111]/75" : "text-[#8E8E93]"}`}>
+                  {plan.note}
+                </p>
+                <ul className="mt-5 flex-1 space-y-2 text-[13px]">
+                  {plan.items.map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <Check className={`h-3.5 w-3.5 shrink-0 ${plan.featured ? "text-[#111111]" : "text-[#4ADE80]"}`} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/pricing"
+                  className={`mt-6 inline-flex h-10 w-full items-center justify-center rounded-full text-[13px] font-semibold transition-colors ${
+                    plan.featured
+                      ? "bg-[#111111] text-white hover:bg-[#222222]"
+                      : "bg-white/[0.08] text-white hover:bg-white/[0.14]"
+                  }`}
+                >
+                  Choose {plan.name}
+                </Link>
               </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-function SiteFooter() {
-  return (
-    <footer>
-      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-6">
-        <div>
-          <Wordmark />
-          <p className="mt-3 max-w-xs text-[12.5px] leading-relaxed text-ash">
-            Clipping, editing and scheduling for long video.
-          </p>
+      {/* FAQ */}
+      <section className="py-20">
+        <div className="mx-auto max-w-[740px] px-6">
+          <h2 className="text-center font-display text-[clamp(26px,3.2vw,38px)] font-medium tracking-[-0.03em] text-white">
+            Questions &amp; answers
+          </h2>
+          <div className="mt-10 space-y-3">
+            {FAQ_ITEMS.map((item) => (
+              <details key={item.q} className="pc-faq rounded-[16px] bg-[#181818] px-6 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-white">
+                  <span>{item.q}</span>
+                  <ChevronDown className="pc-faq-icon h-4 w-4 shrink-0 text-[#71717A] transition-transform" />
+                </summary>
+                <p className="mt-3 text-[14px] leading-relaxed text-[#8E8E93]">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-x-7 gap-y-2 text-[12.5px] text-ash">
-          <a href="#product" className="transition-colors hover:text-night">Product</a>
-          <a href="#features" className="transition-colors hover:text-night">Features</a>
-          <Link href="/docs" className="transition-colors hover:text-night">Docs</Link>
-          <Link href="/login" className="transition-colors hover:text-night">Sign in</Link>
-          <Link href="/register" className="transition-colors hover:text-night">Get started</Link>
-        </div>
-      </div>
-      <div className="mx-auto w-full max-w-[1120px] border-t border-hair px-5 py-5 text-[11.5px] text-faint sm:px-6">
-        FireClip. Built for people who ship clips.
-      </div>
-    </footer>
+      </section>
+
+      {/* Bold Breaver-style Flame Wave Footer */}
+      <MarketingFooter />
+    </div>
   );
 }

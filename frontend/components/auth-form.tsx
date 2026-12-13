@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { ArrowRight, Flame, MailCheck } from "lucide-react";
+import { FaInstagram, FaTiktok, FaTwitch, FaYoutube } from "react-icons/fa6";
+import { SiKick } from "react-icons/si";
 import { Alert, Button, Field, Input } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { api, errorMessage } from "@/lib/api";
@@ -22,65 +24,94 @@ export function AuthLayout({
   footer: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-screen bg-ink-950 lg:grid-cols-[1.02fr_1fr]">
-      <aside className="relative hidden overflow-hidden border-r border-paper/[0.07] bg-ink-900 p-12 lg:flex lg:flex-col lg:justify-between">
-        <div className="relative">
+    <div className="grid min-h-screen bg-[#111111] p-3 text-[#F4F4F5] lg:grid-cols-[1.08fr_1fr] lg:gap-4 lg:p-4">
+      {/* Left atmospheric panel matching homepage hero */}
+      <aside className="relative hidden overflow-hidden rounded-[24px] bg-[#141210] p-10 lg:flex lg:flex-col lg:justify-between">
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom opacity-90"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111111]/80 via-[#111111]/45 to-[#111111]/85"
+        />
+
+        <div className="relative z-10">
           <Link href="/" aria-label="FireClip home">
-            <Logo size={30} />
+            <Logo size={30} variant="light" />
           </Link>
         </div>
-        <div className="relative max-w-[430px]">
-          <h2 className="display text-[40px] text-paper">
-            Every long recording has a clip hiding in it.
-          </h2>
-          <p className="mt-5 text-[13.5px] leading-relaxed text-muted">
-            FireClip reads the transcript, weighs the signals, and shows you exactly why a moment is
-            worth cutting. Then it helps you make it.
+
+        <div className="relative z-10 max-w-[440px]">
+          <p className="inline-flex items-center gap-2 text-[12px] font-medium text-white/80">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F26E24]" />
+            FireClip Studio
           </p>
-          <dl className="mt-9 divide-y divide-paper/[0.08] border-y border-paper/[0.08]">
+          <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.06] tracking-[-0.035em] text-white">
+            Clip every moment with AI and precision
+          </h2>
+          <p className="mt-4 text-[14.5px] leading-relaxed text-white/75">
+            Transcribe streams, score the moments worth cutting, apply 11 caption styles, and publish vertical shorts.
+          </p>
+
+          <div className="mt-8 grid grid-cols-3 gap-2.5">
             {[
-              ["87", "Strong hook", "the opening line lands in 3 words"],
-              ["79", "Story payoff", "a claim, then the reason for it"],
-              ["74", "Concrete result", "numbers repeated from the source"],
-            ].map(([score, label, note]) => (
-              <div key={label} className="flex items-baseline gap-4 py-3">
-                <dt className="font-display text-[15px] font-semibold tabular-nums text-flame-400">{score}</dt>
-                <dd className="text-[12.5px] leading-snug text-muted">
-                  <span className="font-medium text-paper">{label}</span>
-                  <span className="block text-[11.5px] text-faint">{note}</span>
-                </dd>
+              { value: "11+", label: "Caption styles" },
+              { value: "1080p", label: "No watermark" },
+              { value: "0–100", label: "Score reason" },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-[14px] bg-[#111111]/60 p-3.5 backdrop-blur-md"
+              >
+                <p className="font-mono text-[18px] font-semibold tabular-nums text-[#F26E24]">
+                  {item.value}
+                </p>
+                <p className="mt-0.5 text-[11.5px] text-white/75">{item.label}</p>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
-        <div className="relative flex flex-wrap items-center gap-x-5 gap-y-1 text-[11.5px] text-faint">
-          <span>Open architecture</span>
-          <span>Files stay on your own storage</span>
+
+        <div className="relative z-10 flex flex-wrap items-center gap-5 text-[12px] text-white/70">
+          <span className="inline-flex items-center gap-1.5"><FaYoutube className="h-3.5 w-3.5 text-[#FF0000]" /> YouTube</span>
+          <span className="inline-flex items-center gap-1.5"><FaTwitch className="h-3.5 w-3.5 text-[#9146FF]" /> Twitch</span>
+          <span className="inline-flex items-center gap-1.5"><SiKick className="h-3.5 w-3.5 text-[#53FC18]" /> Kick</span>
+          <span className="inline-flex items-center gap-1.5"><FaInstagram className="h-3.5 w-3.5 text-[#E4405F]" /> Reels</span>
+          <span className="inline-flex items-center gap-1.5"><FaTiktok className="h-3 w-3 text-white" /> TikTok</span>
         </div>
       </aside>
 
-      <main className="relative flex items-start justify-center overflow-hidden px-5 pb-12 pt-7 lg:items-center lg:py-12">
+      {/* Right clean matte auth form */}
+      <main className="relative flex items-start justify-center px-5 pb-12 pt-8 lg:items-center lg:py-12">
         <Link
           href="/"
-          className="absolute right-6 top-6 hidden text-[12px] text-faint transition-colors hover:text-paper lg:block"
+          className="absolute right-6 top-6 hidden rounded-full bg-white/[0.06] px-4 py-1.5 text-[12px] font-medium text-[#A1A1AA] transition-colors hover:bg-white/[0.1] hover:text-white lg:inline-flex"
         >
           Back to site
         </Link>
-          <div className="relative w-full max-w-[400px]">
+        <div className="relative w-full max-w-[400px]">
           <div className="mb-10 flex items-center justify-between lg:hidden">
             <Link href="/" aria-label="FireClip home">
-              <Logo size={30} />
+              <Logo size={28} variant="light" />
             </Link>
-            <Link href="/" className="text-[12px] text-faint transition-colors hover:text-paper">
-              Back to site
+            <Link
+              href="/"
+              className="rounded-full bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-medium text-[#A1A1AA]"
+            >
+              Back
             </Link>
           </div>
           <div className="mb-8">
-            <h1 className="display text-[30px] text-paper">{title}</h1>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{subtitle}</p>
+            <h1 className="font-display text-[30px] font-semibold leading-tight tracking-[-0.03em] text-white">
+              {title}
+            </h1>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#8E8E93]">{subtitle}</p>
           </div>
           {children}
-          <div className="mt-7 text-center text-[12.5px] text-muted">{footer}</div>
+          <div className="mt-7 text-center text-[13px] text-[#8E8E93]">{footer}</div>
         </div>
       </main>
     </div>
@@ -97,12 +128,36 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     sent: boolean;
     link: string | null;
   } | null>(null);
+  const [demoEnabled, setDemoEnabled] = React.useState(false);
   const [form, setForm] = React.useState({
     email: "",
     password: "",
     name: "",
     workspace_name: "",
   });
+
+  React.useEffect(() => {
+    let active = true;
+    api
+      .get<{ enabled: boolean; email: string; password: string; name: string }>("/api/auth/demo")
+      .then((demo) => {
+        if (!active || !demo?.enabled) return;
+        setDemoEnabled(true);
+        setForm((current) => ({
+          ...current,
+          email: current.email || demo.email,
+          password: current.password || demo.password,
+          name: current.name || demo.name,
+          workspace_name: current.workspace_name || "FireClip Demo",
+        }));
+      })
+      .catch(() => {
+        /* ignore */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function update(key: keyof typeof form) {
     return (event: React.ChangeEvent<HTMLInputElement>) =>
@@ -155,7 +210,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   if (verification) {
     return (
       <div className="space-y-4">
-        <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-card)] border border-paper/10 bg-flame-500/10 text-flame-500">
+        <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-card)] bg-ink-800 text-paper">
           <MailCheck className="h-5 w-5" />
         </div>
         <div>
@@ -185,6 +240,17 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      {demoEnabled ? (
+        <div className="flex items-center justify-between gap-3 rounded-[12px] bg-[#F26E24]/12 px-3.5 py-2.5 text-[12.5px] text-[#FF9A56]">
+          <span>
+            Demo mode is enabled — credentials are pre-filled. Just click{" "}
+            <strong className="font-semibold text-white">
+              {mode === "register" ? "Create account" : "Sign in"}
+            </strong>
+            .
+          </span>
+        </div>
+      ) : null}
       {mode === "register" ? (
         <Field label="Your name">
           <Input

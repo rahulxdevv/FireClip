@@ -1,23 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 import {
   ArrowRight,
-  CalendarClock,
   Download,
   Film,
-  Flame,
   Link2,
-  Plus,
-  Sparkles,
+  Megaphone,
+  Palette,
+  Radio,
+  Scissors,
   UploadCloud,
 } from "lucide-react";
+import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa6";
 import { InlineProgress } from "@/components/shared";
 import { Alert, Badge, Button, PageSkeleton, Panel, PanelHeader } from "@/components/ui";
 import { JobStatusBadge } from "@/components/status";
 import { useApi } from "@/lib/hooks";
 import { useSessionStore } from "@/lib/stores";
-import { formatDuration, relativeTime, scoreTone } from "@/lib/format";
+import { formatDuration, relativeTime } from "@/lib/format";
 import type { Dashboard } from "@/lib/types";
 
 const CLIP_TONE: Record<string, "mint" | "rose" | "neutral"> = {
@@ -27,107 +30,203 @@ const CLIP_TONE: Record<string, "mint" | "rose" | "neutral"> = {
 };
 
 export default function DashboardPage() {
+  const router = useRouter();
+  const [url, setUrl] = React.useState("");
+  const [defaultKitName, setDefaultKitName] = React.useState("Bounce");
+
+  React.useEffect(() => {
+    function syncKit() {
+      try {
+        const defId = localStorage.getItem("fireclip-default-brand-kit") || "bounce";
+        const defName = localStorage.getItem("fireclip-default-brand-kit-name");
+        if (defName) {
+          setDefaultKitName(defName);
+          return;
+        }
+        const pretty = defId
+          .split("-")
+          .map((p) => (p ? p[0].toUpperCase() + p.slice(1) : ""))
+          .join(" ");
+        setDefaultKitName(pretty || "Bounce");
+      } catch {
+        setDefaultKitName("Bounce");
+      }
+    }
+    syncKit();
+    window.addEventListener("storage", syncKit);
+    window.addEventListener("fireclip-brand-kit-change", syncKit);
+    return () => {
+      window.removeEventListener("storage", syncKit);
+      window.removeEventListener("fireclip-brand-kit-change", syncKit);
+    };
+  }, []);
+
   const { data, error, loading } = useApi<Dashboard>("/api/dashboard", { pollMs: 5000 });
-  const user = useSessionStore((state) => state.user);
   const workspace = useSessionStore((state) =>
     state.workspaces.find((item) => item.id === state.activeWorkspaceId),
   );
-  const firstName = (user?.name || user?.email || "there").trim().split(/\s+/)[0].split("@")[0];
+
+  function handleQuickImport(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = url.trim();
+    if (!trimmed) {
+      router.push("/import");
+      return;
+    }
+    try {
+      sessionStorage.setItem("fireclip_pending_url", trimmed);
+    } catch {
+      /* ignore */
+    }
+    router.push(`/import?url=${encodeURIComponent(trimmed)}`);
+  }
 
   if (loading && !data) return <PageSkeleton />;
-  if (error && !data) return <Alert title="Could not load the dashboard">{error}</Alert>;
+  if (error && !data) return <Alert title="Could not load dashboard">{error}</Alert>;
   if (!data) return <PageSkeleton />;
 
   const { counts, usage } = data;
-  const hasVideos = counts.videos > 0;
   const renderMinutes = usage.render_seconds / 60;
   const clipLimit = workspace?.monthly_clip_limit ?? 300;
   const renderLimit = workspace?.monthly_render_minutes ?? 300;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      {/* Header: context title, no greeting slop */}
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="min-w-0 truncate text-[26px] font-semibold leading-tight tracking-[-0.035em] text-paper">
-          Welcome back, {firstName}
-        </h1>
+        <div>
+          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.025em] text-paper">
+            Overview
+          </h1>
+          <p className="mt-1 text-[13.5px] font-normal text-muted">
+            Paste a link, upload footage, or monitor live streams
+          </p>
+        </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href="/import">
+          <Link href="/live">
             <Button variant="outline" size="sm">
-              <Link2 className="h-3.5 w-3.5" />
-              Import
+              <Radio className="h-4 w-4 text-[#EF4444]" />
+              Live streams
             </Button>
           </Link>
           <Link href="/upload">
             <Button size="sm">
-              <Plus className="h-3.5 w-3.5" />
-              New video
+              <UploadCloud className="h-4 w-4" />
+              Upload video
             </Button>
           </Link>
         </div>
       </header>
 
-      {!hasVideos ? (
-        <Panel className="flex flex-wrap items-center justify-between gap-4 p-5">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-flame-500/12 text-flame-400">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <p className="text-[13px] font-medium text-paper">Start with one recording.</p>
-          </div>
-          <Link href="/upload">
-            <Button size="sm">
-              <UploadCloud className="h-3.5 w-3.5" />
-              Upload footage
-            </Button>
-          </Link>
-        </Panel>
-      ) : null}
+      {/* Primary Action Hub: quick-clip bar */}
+      <form
+        onSubmit={handleQuickImport}
+        className="rounded-[16px] bg-ink-900 p-4"
+      >
+        <div className="flex items-center gap-3 rounded-[10px] bg-ink-850 px-3 py-2 transition-colors focus-within:ring-2 focus-within:ring-[#F27D3B]/35">
+          <Link2 className="h-4 w-4 shrink-0 text-faint" />
+          <input
+            type="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="Paste a YouTube, Twitch, or Kick link"
+            className="min-w-0 flex-1 bg-transparent text-[14px] text-paper outline-none placeholder:text-faint"
+          />
+          <button
+            type="submit"
+            className="btn-3d-primary inline-flex h-9 shrink-0 items-center gap-2 rounded-[8px] px-4 text-[13px] font-semibold"
+          >
+            <Scissors className="h-3.5 w-3.5" />
+            Make clips
+          </button>
+        </div>
 
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/upload"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-ink-850 px-2.5 font-medium text-muted transition-colors hover:bg-ink-800 hover:text-paper"
+            >
+              <UploadCloud className="h-3.5 w-3.5" />
+              Upload file
+            </Link>
+            <Link
+              href="/streamers"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-ink-850 px-2.5 font-medium text-muted transition-colors hover:bg-ink-800 hover:text-paper"
+            >
+              <Radio className="h-3.5 w-3.5" />
+              Streamers
+            </Link>
+            <Link
+              href="/brand-kits"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[8px] bg-[var(--brand-soft)] px-2.5 font-medium text-[var(--brand-deep)] transition-colors hover:opacity-90"
+            >
+              <Palette className="h-3.5 w-3.5" />
+              {defaultKitName}
+            </Link>
+          </div>
+          <span className="flex items-center gap-2 text-faint">
+            <FaYoutube className="h-3.5 w-3.5" />
+            <FaInstagram className="h-3.5 w-3.5" />
+            <FaTiktok className="h-3 w-3" />
+            <span className="ml-1">9:16 vertical · captions</span>
+          </span>
+        </div>
+      </form>
+
+      {/* Pure typographic stat cards (unslop: label, tabular figure, context) */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Metric icon={Film} label="Source videos" value={counts.videos} href="/videos" />
-        <Metric icon={Flame} label="Clips" value={counts.clips} href="/clips" />
-        <Metric icon={Sparkles} label="In pipeline" value={counts.processing} href="/renders" />
-        <Metric icon={CalendarClock} label="Published" value={counts.published} href="/schedule" />
+        <Metric label="Videos" value={counts.videos} meta="Imported sources" href="/videos" />
+        <Metric label="Clips" value={counts.clips} meta="Discovered moments" href="/clips" accent />
+        <Metric label="In queue" value={counts.processing} meta="Active jobs" href="/renders" />
+        <Metric label="Published" value={counts.published} meta="Scheduled & live" href="/schedule" />
       </div>
 
-      <div className="grid gap-3 xl:grid-cols-[1.6fr_1fr]">
-        <div className="min-w-0 space-y-3">
+      {/* Main Content Grid: wide list + narrow rail */}
+      <div className="grid gap-4 xl:grid-cols-[1.65fr_1fr]">
+        <div className="min-w-0 space-y-4">
           <Panel>
             <PanelHeader
               title="Top clips"
               action={
-                <Link href="/clips" className="text-[12px] font-medium text-flame-400 hover:text-flame-600">
-                  Review all
+                <Link
+                  href="/clips"
+                  className="inline-flex items-center gap-1 text-[12px] font-medium text-muted transition-colors hover:text-paper"
+                >
+                  View all
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
             {data.recent_clips.length === 0 ? (
-              <p className="px-5 py-9 text-center text-[12.5px] text-faint">
-                No clips yet.
-              </p>
+              <div className="px-6 py-10 text-center">
+                <p className="text-[13.5px] font-medium text-paper">No clips yet</p>
+                <p className="mt-1 text-[12.5px] text-muted">
+                  Add a video link above to score your first moments
+                </p>
+              </div>
             ) : (
-              <div className="divide-y divide-paper/[0.05]">
+              <div className="space-y-1 p-2">
                 {data.recent_clips.map((clip) => (
                   <Link
                     key={clip.id}
                     href={"/clips?highlight=" + clip.id}
-                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-paper/[0.025]"
+                    className="flex items-center gap-3.5 rounded-[10px] px-3 py-2.5 transition-colors hover:bg-ink-800"
                   >
-                    <span
-                      className={
-                        "flex h-8 w-9 shrink-0 items-center justify-center rounded-[8px] bg-paper/[0.05] font-mono text-[12.5px] font-semibold tabular-nums " +
-                        scoreTone(clip.virality_score)
-                      }
-                    >
+                    <span className="w-10 shrink-0 text-right font-mono text-[13px] font-semibold tabular-nums text-flame-400">
                       {Math.round(clip.virality_score)}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12.5px] font-medium text-paper">{clip.title}</span>
-                      <span className="mt-0.5 block truncate text-[11px] text-faint">
-                        {clip.video_title}, {formatDuration(clip.duration_ms, true)}
-                      </span>
-                    </span>
-                    <Badge tone={CLIP_TONE[clip.status] || "neutral"}>{clip.status}</Badge>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13.5px] font-medium text-paper">
+                        {clip.title}
+                      </p>
+                      <p className="truncate text-[12px] tabular-nums text-muted">
+                        {formatDuration(clip.duration_ms / 1000)} · {relativeTime(clip.created_at)}
+                      </p>
+                    </div>
+                    <Badge tone={CLIP_TONE[clip.status] || "neutral"}>
+                      {clip.status}
+                    </Badge>
                   </Link>
                 ))}
               </div>
@@ -138,31 +237,37 @@ export default function DashboardPage() {
             <PanelHeader
               title="Recent videos"
               action={
-                <Link href="/videos" className="text-[12px] font-medium text-flame-400 hover:text-flame-600">
-                  Library
+                <Link
+                  href="/videos"
+                  className="inline-flex items-center gap-1 text-[12px] font-medium text-muted transition-colors hover:text-paper"
+                >
+                  All videos
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
             {data.recent_videos.length === 0 ? (
-              <p className="px-5 py-9 text-center text-[12.5px] text-faint">No videos yet.</p>
+              <p className="px-6 py-10 text-center text-[13px] text-faint">
+                No source videos imported yet
+              </p>
             ) : (
-              <div className="divide-y divide-paper/[0.05]">
-                {data.recent_videos.slice(0, 5).map((video) => (
+              <div className="space-y-1 p-2">
+                {data.recent_videos.map((video) => (
                   <Link
                     key={video.id}
-                    href={"/videos/" + video.id}
-                    className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-paper/[0.025]"
+                    href={`/videos/${video.id}`}
+                    className="flex items-center gap-3 rounded-[10px] px-3 py-2.5 transition-colors hover:bg-ink-800"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-paper/[0.05] text-faint">
-                      <Film className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12.5px] font-medium text-paper">{video.title}</span>
-                      <span className="mt-0.5 block truncate text-[11px] text-faint">
-                        {formatDuration(video.duration_seconds)}, {relativeTime(video.created_at)}
-                      </span>
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-500" />
+                    <Film className="h-4 w-4 shrink-0 text-faint" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13.5px] font-medium text-paper">
+                        {video.title}
+                      </p>
+                      <p className="text-[12px] tabular-nums text-muted">
+                        {formatDuration(video.duration_seconds)} · {relativeTime(video.created_at)}
+                      </p>
+                    </div>
+                    <JobStatusBadge status={video.status} />
                   </Link>
                 ))}
               </div>
@@ -170,87 +275,67 @@ export default function DashboardPage() {
           </Panel>
         </div>
 
-        <div className="min-w-0 space-y-3">
-          <Panel>
-            <PanelHeader title="Pipeline" />
-            {data.processing.length === 0 ? (
-              <p className="px-5 py-6 text-[12.5px] text-faint">Queue is idle.</p>
-            ) : (
-              <div className="divide-y divide-paper/[0.05]">
-                {data.processing.map((job) => (
-                  <Link
-                    key={job.id}
-                    href={job.video_id ? "/videos/" + job.video_id : "/renders"}
-                    className="block px-5 py-3 transition-colors hover:bg-paper/[0.025]"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <JobStatusBadge status={job.status} />
-                      <span className="text-[11px] text-faint">{relativeTime(job.created_at)}</span>
-                    </div>
-                    <div className="mt-2">
-                      <InlineProgress value={job.progress} label={job.stage || job.kind} />
-                    </div>
-                  </Link>
-                ))}
+        {/* Right Rail */}
+        <div className="space-y-4">
+          <Panel className="p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-[13.5px] font-semibold text-paper">Monthly usage</h2>
+              <Link href="/billing" className="text-[12px] font-medium text-muted hover:text-paper">
+                Manage
+              </Link>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <div className="mb-1.5 flex justify-between text-[12px]">
+                  <span className="text-muted">Clips discovered</span>
+                  <span className="font-mono font-medium tabular-nums text-paper">
+                    {counts.clips} / {clipLimit}
+                  </span>
+                </div>
+                <InlineProgress
+                  label="Clips discovered"
+                  value={clipLimit > 0 ? Math.min(100, (counts.clips / clipLimit) * 100) : 0}
+                />
               </div>
-            )}
-          </Panel>
-
-          <Panel>
-            <PanelHeader
-              title="Usage"
-              action={
-                <Link href="/billing" className="text-[12px] font-medium text-flame-400 hover:text-flame-600">
-                  Plan
-                </Link>
-              }
-            />
-            <div className="space-y-4 px-5 py-4">
-              <UsageBar
-                label="Render minutes"
-                value={renderMinutes}
-                limit={renderLimit}
-                format={(value) => String(Math.round(value))}
-              />
-              <UsageBar
-                label="Clips"
-                value={counts.clips}
-                limit={clipLimit}
-                format={(value) => String(Math.round(value))}
-              />
-              <div className="flex items-center justify-between border-t border-paper/[0.05] pt-3 text-[11.5px]">
-                <span className="text-faint">Audio transcribed</span>
-                <span className="tabular-nums text-muted">{formatDuration(usage.transcription_seconds)}</span>
+              <div>
+                <div className="mb-1.5 flex justify-between text-[12px]">
+                  <span className="text-muted">Render minutes</span>
+                  <span className="font-mono font-medium tabular-nums text-paper">
+                    {renderMinutes.toFixed(1)} / {renderLimit}
+                  </span>
+                </div>
+                <InlineProgress
+                  label="Render minutes"
+                  value={renderLimit > 0 ? Math.min(100, (renderMinutes / renderLimit) * 100) : 0}
+                />
               </div>
             </div>
           </Panel>
 
-          {data.renders.length > 0 ? (
-            <Panel>
-              <PanelHeader
-                title="Renders"
-                action={
-                  <Link href="/renders" className="text-[12px] font-medium text-flame-400 hover:text-flame-600">
-                    Queue
+          <Panel className="p-5">
+            <h2 className="mb-3 text-[13.5px] font-semibold text-paper">Shortcuts</h2>
+            <div className="space-y-1">
+              {[
+                { href: "/live", label: "Watch live streams", icon: Radio },
+                { href: "/brand-kits", label: "Caption styles & brand kits", icon: Palette },
+                { href: "/campaigns", label: "Campaign rules", icon: Megaphone },
+                { href: "/exports", label: "Download exports", icon: Download },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="flex h-9 items-center gap-2.5 rounded-[8px] px-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-ink-800 hover:text-paper"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-faint" />
+                    <span className="flex-1 truncate">{item.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-faint" />
                   </Link>
-                }
-              />
-              <div className="divide-y divide-paper/[0.05]">
-                {data.renders.slice(0, 4).map((render) => (
-                  <div key={render.id} className="flex items-center gap-3 px-5 py-2.5">
-                    <Download className="h-3.5 w-3.5 shrink-0 text-ink-500" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] text-paper">{render.project_name || render.preset}</p>
-                      <p className="text-[10.5px] text-faint">
-                        {render.format}, {relativeTime(render.created_at)}
-                      </p>
-                    </div>
-                    <JobStatusBadge status={render.status} />
-                  </div>
-                ))}
-              </div>
-            </Panel>
-          ) : null}
+                );
+              })}
+            </div>
+          </Panel>
         </div>
       </div>
     </div>
@@ -258,52 +343,32 @@ export default function DashboardPage() {
 }
 
 function Metric({
-  icon: Icon,
   label,
   value,
+  meta,
   href,
+  accent,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
   label: string;
   value: number;
+  meta: string;
   href: string;
+  accent?: boolean;
 }) {
   return (
-    <Link href={href} className="panel panel-hover group block p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[12px] text-muted">{label}</span>
-        <Icon className="h-3.5 w-3.5 text-ink-500 transition-colors group-hover:text-flame-600" />
-      </div>
-      <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-paper">
+    <Link
+      href={href}
+      className="rounded-[14px] bg-ink-900 p-5 transition-colors hover:bg-ink-850"
+    >
+      <p className="text-[12.5px] font-medium text-muted">{label}</p>
+      <p
+        className={`mt-2 font-mono text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums ${
+          accent ? "text-flame-400" : "text-paper"
+        }`}
+      >
         {value}
       </p>
+      <p className="mt-2 text-[11.5px] text-faint">{meta}</p>
     </Link>
-  );
-}
-
-function UsageBar({
-  label,
-  value,
-  limit,
-  format,
-}: {
-  label: string;
-  value: number;
-  limit: number;
-  format: (value: number) => string;
-}) {
-  const pct = limit > 0 ? Math.min(100, (value / limit) * 100) : 0;
-  return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between text-[11.5px]">
-        <span className="text-faint">{label}</span>
-        <span className="tabular-nums text-muted">
-          {format(value)} / {format(limit)}
-        </span>
-      </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-paper/[0.07]">
-        <div className="h-full rounded-full bg-flame-500" style={{ width: pct + "%" }} />
-      </div>
-    </div>
   );
 }

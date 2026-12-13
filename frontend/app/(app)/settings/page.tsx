@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import * as React from "react";
+import Avatar from "boring-avatars";
 import { KeyRound, MailCheck, ShieldCheck, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/shared";
 import { Alert, Badge, Button, Field, Input, Panel, PanelHeader } from "@/components/ui";
@@ -97,14 +98,16 @@ export default function SettingsPage() {
           <PanelHeader title="Profile" description="Shown in activity logs and member lists." />
           <form onSubmit={saveProfile} className="space-y-4 p-5">
             <div className="flex items-center gap-3">
-              <span
-                className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-card)] text-[16px] font-semibold text-seed"
-                style={{ backgroundColor: user?.avatar_color || "var(--color-flame-500)" }}
-              >
-                {(user?.name || "?").slice(0, 1).toUpperCase()}
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                <Avatar
+                  size={48}
+                  name={user?.email || user?.name || "FireClip User"}
+                  variant="beam"
+                  colors={["#3B4A54", "#6B8F71", "#D4A373", "#8D99AE", "#E9D8A6"]}
+                />
               </span>
-              <div className="text-[11.5px] text-faint">
-                <p>Avatar colors are assigned automatically.</p>
+              <div className="text-[12px] text-faint">
+                <p>Generated automatically from your account</p>
                 <p>Member since {formatDateTime(user?.created_at)}</p>
               </div>
             </div>
@@ -198,7 +201,7 @@ export default function SettingsPage() {
 
         <Panel>
           <PanelHeader title="Session & access" />
-          <div className="divide-y divide-paper/6 text-[11.5px]">
+          <div className="text-[11.5px]">
             <div className="flex items-center justify-between gap-3 px-5 py-3">
               <span className="flex items-center gap-2 text-muted"><ShieldCheck className="h-4 w-4 text-mint" /> Session storage</span>
               <span className="font-mono text-faint">HTTP-only cookie, SameSite=Lax</span>

@@ -254,7 +254,7 @@ export default function StreamersPage() {
               description="Add a public YouTube, Twitch or Kick live URL to start monitoring."
             />
           ) : (
-            <div className="divide-y divide-paper/6">
+            <div className="">
               {streams.map((stream) => {
                 const campaign = (campaigns.data || []).find((item) => item.id === stream.campaign_id);
                 return (

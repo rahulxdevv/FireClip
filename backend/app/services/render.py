@@ -166,6 +166,36 @@ def build_filter_graph(
             f"[bg][cam]overlay=x=(main_w-overlay_w)*{pos_x:.4f}:y=(main_h-overlay_h)*{pos_y:.4f}:"
             "shortest=1,format=yuv420p[base]",
         ]
+    elif mode == "cam_on_top":
+        cam_x = min(0.82, max(0.0, float(layout.get("camera_x", 0.62))))
+        cam_y = min(0.82, max(0.0, float(layout.get("camera_y", 0.55))))
+        cam_w = min(1.0 - cam_x, max(0.18, float(layout.get("camera_w", 0.38))))
+        cam_h = min(1.0 - cam_y, max(0.18, float(layout.get("camera_h", 0.42))))
+        top_h = _even(int(height * 0.38))
+        bottom_h = _even(height - top_h)
+        filters = [
+            "[0:v]split=2[top0][bot0]",
+            f"[top0]crop=iw*{cam_w:.4f}:ih*{cam_h:.4f}:iw*{cam_x:.4f}:ih*{cam_y:.4f},"
+            f"scale={width}:{top_h}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{top_h},setsar=1[top]",
+            f"[bot0]scale={width}:{bottom_h}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{bottom_h},setsar=1[bot]",
+            "[top][bot]vstack=inputs=2,format=yuv420p[base]",
+        ]
+    elif mode == "podcast_split":
+        half_h = _even(int(height * 0.5))
+        left_x = min(0.5, max(0.0, float(layout.get("left_x", 0.0))))
+        right_x = min(0.5, max(0.0, float(layout.get("right_x", 0.5))))
+        filters = [
+            "[0:v]split=2[sp_a][sp_b]",
+            f"[sp_a]crop=iw*0.5:ih:iw*{left_x:.4f}:0,"
+            f"scale={width}:{half_h}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{half_h},setsar=1[top]",
+            f"[sp_b]crop=iw*0.5:ih:iw*{right_x:.4f}:0,"
+            f"scale={width}:{half_h}:force_original_aspect_ratio=increase,"
+            f"crop={width}:{half_h},setsar=1[bot]",
+            f"[top][bot]vstack=inputs=2,drawbox=x=0:y={half_h - 3}:w={width}:h=6:color=#FF8B33:t=fill,format=yuv420p[base]",
+        ]
     else:
         filters = [
             f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,"

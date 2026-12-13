@@ -11,12 +11,12 @@ type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    "bg-flame-500 text-white shadow-primary hover:bg-flame-600 active:bg-[#4a37e0]",
+    "btn-3d-primary",
   secondary:
-    "border border-paper/12 bg-paper/[0.05] text-paper hover:border-paper/20 hover:bg-paper/[0.08]",
-  ghost: "bg-transparent text-muted hover:bg-paper/[0.05] hover:text-paper",
+    "btn-3d-neutral",
+  ghost: "bg-transparent text-muted hover:bg-paper/[0.06] hover:text-paper",
   danger: "border border-rose/25 bg-rose/10 text-rose hover:bg-rose/15",
-  outline: "border border-paper/16 bg-transparent text-paper hover:border-paper/28 hover:bg-paper/[0.035]",
+  outline: "btn-3d-neutral",
 };
 
 const buttonSizes: Record<ButtonSize, string> = {
@@ -132,7 +132,7 @@ export function PanelHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-start justify-between gap-4 border-b border-paper/[0.07] px-5 py-4", className)}>
+    <div className={cn("flex items-start justify-between gap-4 px-5 pb-2 pt-5", className)}>
       <div className="min-w-0">
         <h2 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-paper">{title}</h2>
         {description ? <p className="mt-1 text-[13px] leading-relaxed text-muted">{description}</p> : null}
@@ -234,7 +234,7 @@ export function EmptyState({
   return (
     <div className={cn("flex flex-col items-center justify-center px-6 py-16 text-center", className)}>
       {icon ? (
-        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[var(--radius-card)] border border-paper/[0.08] bg-ink-850 text-flame-500">
+        <div className="mb-3 flex items-center justify-center text-faint">
           {icon}
         </div>
       ) : null}
@@ -259,7 +259,13 @@ export function Tabs({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-wrap items-center gap-1 border-b border-paper/[0.07]", className)} role="tablist">
+    <div
+      className={cn(
+        "inline-flex flex-wrap items-center gap-1 rounded-[12px] bg-[#ECEFF3] p-1 dark:bg-[#121212]",
+        className,
+      )}
+      role="tablist"
+    >
       {tabs.map((tab) => {
         const active = tab.value === value;
         return (
@@ -269,17 +275,25 @@ export function Tabs({
             aria-selected={active}
             onClick={() => onValueChange(tab.value)}
             className={cn(
-              "relative -mb-px px-3 py-2.5 text-[13px] font-medium transition-colors",
-              active ? "text-paper" : "text-faint hover:text-muted",
+              "inline-flex h-8 items-center gap-2 rounded-[9px] px-3.5 text-[13px] font-medium transition-colors duration-150",
+              active
+                ? "bg-white text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.08)] dark:bg-[#2B2B2B] dark:text-white dark:ring-1 dark:ring-white/10 dark:shadow-none"
+                : "text-[#526074] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:text-white",
             )}
           >
-            {tab.label}
+            <span>{tab.label}</span>
             {typeof tab.count === "number" ? (
-              <span className="ml-1.5 rounded-full bg-paper/[0.07] px-1.5 py-0.5 text-[10.5px] text-muted">
+              <span
+                className={cn(
+                  "rounded-full px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums leading-none",
+                  active
+                    ? "bg-[#F27D3B] text-[#1A0E06]"
+                    : "bg-black/[0.06] text-[#526074] dark:bg-white/[0.08] dark:text-[#A1A1AA]",
+                )}
+              >
                 {tab.count}
               </span>
             ) : null}
-            {active ? <span className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-flame-500" /> : null}
           </button>
         );
       })}
@@ -331,7 +345,7 @@ export function Dialog({
           wide ? "max-w-2xl" : "max-w-md",
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-paper/[0.07] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 px-5 pb-2 pt-5">
           <div>
             <h2 className="font-display text-[16px] font-semibold tracking-[-0.02em]">{title}</h2>
             {description ? <p className="mt-1 text-[13px] text-muted">{description}</p> : null}
@@ -346,7 +360,7 @@ export function Dialog({
         </div>
         <div className="px-5 py-4">{children}</div>
         {footer ? (
-          <div className="flex justify-end gap-2 border-t border-paper/[0.07] px-5 py-4">{footer}</div>
+          <div className="flex justify-end gap-2 px-5 pb-5 pt-2">{footer}</div>
         ) : null}
       </div>
     </div>
@@ -369,7 +383,7 @@ export function Switch({
   return (
     <label
       className={cn(
-        "inline-flex items-center gap-2.5",
+        "inline-flex select-none items-center gap-2.5",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
       )}
     >
@@ -384,18 +398,20 @@ export function Switch({
       <span
         aria-hidden
         className={cn(
-          "relative h-5 w-9 shrink-0 rounded-full border transition-colors duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-flame-500",
-          checked ? "border-flame-500 bg-flame-500" : "border-paper/15 bg-ink-700",
+          "relative inline-flex h-[24px] w-[44px] shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-flame-500",
+          checked
+            ? "bg-gradient-to-b from-[#FF9A56] to-[#E86D24]"
+            : "bg-[#D4D4D8] dark:bg-[#323236]",
         )}
       >
         <span
           className={cn(
-            "absolute left-[2px] top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full transition-transform duration-150",
-            checked ? "translate-x-[18px] bg-white" : "translate-x-0 bg-[#9b9bb2]",
+            "block h-[20px] w-[20px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.28)] transition-transform duration-200 ease-out",
+            checked ? "translate-x-[20px]" : "translate-x-0",
           )}
         />
       </span>
-      {label ? <span className="text-[13px] text-muted">{label}</span> : null}
+      {label ? <span className="text-[13px] font-medium text-muted">{label}</span> : null}
     </label>
   );
 }

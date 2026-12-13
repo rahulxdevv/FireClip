@@ -151,10 +151,10 @@ OLLAMA_MODEL=llama3.1`}</CodeBlock>
           <Doc id="transcription" title="Transcription">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-[11.5px]">
-                <thead className="border-b border-paper/8 text-faint">
+                <thead className="text-faint">
                   <tr><th className="py-2 pr-4 font-medium">Engine</th><th className="py-2 pr-4 font-medium">Where</th><th className="py-2 font-medium">Notes</th></tr>
                 </thead>
-                <tbody className="divide-y divide-paper/5 text-muted">
+                <tbody className="text-muted">
                   <tr><td className="py-2 pr-4 font-mono">whisper</td><td className="py-2 pr-4">local</td><td className="py-2">openai-whisper package; slower, CPU-friendly models available.</td></tr>
                   <tr><td className="py-2 pr-4 font-mono">faster_whisper</td><td className="py-2 pr-4">local</td><td className="py-2">CTranslate2 backend, optional extra, default in Docker.</td></tr>
                   <tr><td className="py-2 pr-4 font-mono">openai</td><td className="py-2 pr-4">cloud</td><td className="py-2">25MB request limit; requires OPENAI_API_KEY.</td></tr>

@@ -678,7 +678,7 @@ export default function EditorPage() {
 
           <Panel>
             <PanelHeader title="Transcript in range" description="Edit transcript text from the source video page." />
-            <div className="max-h-56 overflow-y-auto divide-y divide-paper/5">
+            <div className="max-h-56 overflow-y-auto ">
               {segments.length === 0 ? (
                 <p className="px-4 py-6 text-center text-[12px] text-faint">No transcript segments overlap this range.</p>
               ) : (
@@ -1450,7 +1450,7 @@ export default function EditorPage() {
                   </div>
                 ) : null}
 
-                <div className="border-t border-paper/8 pt-3">
+                <div className="pt-3">
                   <p className="text-[11px] font-medium text-muted">Export library</p>
                   <Link href="/exports" className="mt-1 block text-[11px] text-faint hover:text-paper">
                     All rendered files

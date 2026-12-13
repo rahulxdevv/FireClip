@@ -123,7 +123,7 @@ export default function SchedulePage() {
           description="Scheduled posts move to the publishing queue when their time arrives."
           action={<Badge tone="neutral">{all.length} posts</Badge>}
         />
-        <div className="flex flex-wrap items-center gap-2 border-b border-paper/6 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3">
           <div className="flex flex-wrap gap-1">
             {views.map((item) => (
               <button
@@ -164,7 +164,7 @@ export default function SchedulePage() {
             action={<Link href="/publish"><Button size="sm" variant="outline">Open publishing</Button></Link>}
           />
         ) : (
-          <div className="divide-y divide-paper/6">
+          <div className="">
             {filtered.map((job) => (
               <div key={job.id} className="px-4 py-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">

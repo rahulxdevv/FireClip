@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Cpu, KeyRound, PlugZap, Server, Sparkles, TestTube2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Cpu, KeyRound, PlugZap, Server, SlidersHorizontal, TestTube2, TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/shared";
 import {
   Alert,
@@ -77,7 +77,7 @@ export default function AiSettingsPage() {
           healthy={Boolean(status.data)}
         />
         <StatusChip
-          icon={<Sparkles className="h-4 w-4" />}
+          icon={<SlidersHorizontal className="h-4 w-4" />}
           label="Local ASR"
           value={engines.data?.engines.faster_whisper.available ? "installed" : "not installed"}
           healthy={Boolean(engines.data?.engines.faster_whisper.available)}

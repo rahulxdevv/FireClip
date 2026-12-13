@@ -118,7 +118,7 @@ export default function VideosPage() {
             ))}
           </Select>
         </div>
-        <div className="px-3">
+        <div className="px-4 pb-3.5 pt-2">
           <Tabs
             value={status}
             onValueChange={setStatus}

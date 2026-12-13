@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { ArrowRight, Clock, Download, ExternalLink, Film, Megaphone, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Download, ExternalLink, Film, Megaphone, Plus, RefreshCw, Type } from "lucide-react";
 import { PageHeader } from "@/components/shared";
 import {
   Alert,
@@ -282,7 +282,7 @@ export default function CampaignsPage() {
                     <Clock className="h-3 w-3" /> {formatDuration(campaign.target_duration_ms, true)} target
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="h-3 w-3" /> {campaign.caption_style_name || "Workspace caption"}
+                    <Type className="h-3 w-3" /> {campaign.caption_style_name || "Workspace caption"}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Film className="h-3 w-3" /> {campaign.source_minutes} source min

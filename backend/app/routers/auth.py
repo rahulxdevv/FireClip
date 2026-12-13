@@ -40,6 +40,19 @@ from ..services.tokens import consume_email_token, issue_email_token, peek_email
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+@router.get("/demo")
+def get_demo_credentials():
+    """Return pre-filled demo credentials only when DEMO_MODE=true in .env."""
+    if not settings.demo_mode:
+        return {"enabled": False, "email": "", "password": "", "name": ""}
+    return {
+        "enabled": True,
+        "email": settings.demo_email,
+        "password": settings.demo_password,
+        "name": settings.demo_name,
+    }
+
+
 def _slugify(value: str) -> str:
     base = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")[:50] or "workspace"
     return f"{base}-{secrets.token_hex(3)}"

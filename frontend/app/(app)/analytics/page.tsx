@@ -122,14 +122,14 @@ export default function AnalyticsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-[11.5px]">
-                  <thead className="border-b border-paper/8 text-faint">
+                  <thead className="text-faint">
                     <tr>
                       {["Post", "Platform", "Views", "Likes", "Comments", "Source"].map((head) => (
                         <th key={head} className="px-4 py-2.5 font-medium">{head}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-paper/5">
+                  <tbody className="">
                     {data.top_posts.map((post, index) => (
                       <tr key={`${post.publishing_job_id}-${index}`}>
                         <td className="max-w-[220px] truncate px-4 py-2.5 text-paper">
@@ -198,7 +198,7 @@ export default function AnalyticsPage() {
           </Panel>
         ) : (
           <Panel>
-            <div className="divide-y divide-paper/6">
+            <div className="">
               {published.map((job) => (
                 <div key={job.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">

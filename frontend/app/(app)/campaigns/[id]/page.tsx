@@ -340,7 +340,7 @@ export default function CampaignDetailPage() {
                 action={<Button size="sm" onClick={() => setAttachOpen(true)}><Plus className="h-4 w-4" /> Add videos</Button>}
               />
             ) : (
-              <div className="divide-y divide-paper/6">
+              <div className="">
                 {data.videos.map((video) => (
                   <div key={video.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                     <div className="min-w-0">
@@ -374,7 +374,7 @@ export default function CampaignDetailPage() {
                 description="Run campaign analysis on the attached videos. Existing transcripts are reused automatically."
               />
             ) : (
-              <div className="divide-y divide-paper/6">
+              <div className="">
                 {data.clips.map((clip) => (
                   <div key={clip.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
                     <span className="w-9 shrink-0 font-mono text-[13px] text-flame-400">{Math.round(clip.virality_score)}</span>
@@ -545,7 +545,7 @@ export default function CampaignDetailPage() {
                 label="Auto-publish rendered clips"
               />
               {form.auto_publish ? (
-                <div className="space-y-3 border-t border-paper/6 pt-3">
+                <div className="space-y-3 pt-3">
                   <div className="grid grid-cols-2 gap-3">
                     <Field label="Quality floor" hint="Skip below this score.">
                       <Input type="number" min={0} max={100} value={form.auto_publish_min_score} onChange={(event) => change("auto_publish_min_score", event.target.value)} />

@@ -242,7 +242,7 @@ export default function LivePage() {
                     <Video className="h-3.5 w-3.5" /> Open the recorded video
                   </Link>
                 ) : null}
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-paper/6 pt-3">
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 pt-3">
                   <Switch
                     checked={stream.auto_record}
                     disabled={actionId === stream.id || stream.status === "recording"}

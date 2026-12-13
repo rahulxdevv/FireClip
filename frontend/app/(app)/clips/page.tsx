@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import * as React from "react";
-import { Check, Flame, Merge, Search, Sparkles, Trash2, X } from "lucide-react";
+import { Check, Flame, Merge, Search, Trash2, X } from "lucide-react";
 import { PageHeader } from "@/components/shared";
 import { ClipCard } from "@/components/clip-card";
 import { Alert, Button, EmptyState, Input, PageSkeleton, Panel, Select, Tabs } from "@/components/ui";
@@ -93,7 +93,7 @@ export default function ClipsPage() {
             </Button>
             <Link href="/videos">
               <Button size="sm">
-                <Sparkles className="h-3.5 w-3.5" /> Find more clips
+                <Search className="h-3.5 w-3.5" /> Find more clips
               </Button>
             </Link>
           </div>
@@ -139,7 +139,7 @@ export default function ClipsPage() {
             <option value="duration">Longest</option>
           </Select>
         </div>
-        <div className="px-3">
+        <div className="px-4 pb-4 pt-2">
           <Tabs
             value={status}
             onValueChange={setStatus}
