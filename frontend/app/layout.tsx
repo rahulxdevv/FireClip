@@ -37,7 +37,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "FireClip — Clip every moment with AI and precision",
+    default: "FireClip: Clip every moment with AI and precision",
     template: "%s | FireClip",
   },
   description:
@@ -56,22 +56,24 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "FireClip",
     url: siteUrl,
-    title: "FireClip — Clip every moment with AI and precision",
+    title: "FireClip: Clip every moment with AI and precision",
     description:
       "Self-hosted live stream & video clipping with virality scores, 11 caption styles, brand kits, and 1080p MP4 exports.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FireClip — Clip every moment with AI and precision",
+    title: "FireClip: Clip every moment with AI and precision",
     description:
       "Turn Twitch, Kick, and YouTube live streams and long videos into captioned vertical Shorts, Reels, and TikToks.",
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon-512.png?v=2", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: "/icon.svg",
+    shortcut: "/icon.svg?v=2",
+    apple: "/apple-icon",
   },
 };
 

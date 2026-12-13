@@ -243,7 +243,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       {demoEnabled ? (
         <div className="flex items-center justify-between gap-3 rounded-[12px] bg-[#F26E24]/12 px-3.5 py-2.5 text-[12.5px] text-[#FF9A56]">
           <span>
-            Demo mode is enabled — credentials are pre-filled. Just click{" "}
+            Demo mode is enabled. Credentials are pre-filled, so just click{" "}
             <strong className="font-semibold text-white">
               {mode === "register" ? "Create account" : "Sign in"}
             </strong>

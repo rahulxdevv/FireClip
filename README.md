@@ -36,12 +36,12 @@
 - **Unified Add Video (`/upload`):** Upload local files (MP4, MOV, MKV, WebM, audio) or import public YouTube, Twitch, and Kick links in one clean tabbed page.
 - **Live Stream Clipping (`/live`, `/streamers`):** Monitor public Twitch, Kick, and YouTube channels and capture highlights while live.
 - **Auditable Virality Scoring (`/clips`):** Every candidate moment carries a `0–100` score and a plain-English explanation.
-- **11 Ready-Made Brand Kits & Caption Styles (`/brand-kits`):** `Bounce`, `Hype`, `Clean`, `Box`, `Fill`, `One word`, `Minimal`, `Full screen`, `Podcast split`, `Stand-up`, and `Cam on top` — with real vertical preview stills, English/translation/Hinglish support, and custom kit creation.
+- **11 Ready-Made Brand Kits & Caption Styles (`/brand-kits`):** `Bounce`, `Hype`, `Clean`, `Box`, `Fill`, `One word`, `Minimal`, `Full screen`, `Podcast split`, `Stand-up`, and `Cam on top`, with real vertical preview stills, English/translation/Hinglish support, and custom kit creation.
 - **FFmpeg Rendering Layouts:** Supports `fit`, `fill`, `facecam`, `gameplay`, `cam_on_top`, and `podcast_split` (50/50 vertical stack with divider).
 - **Timeline Clip Editor & Exports:** Trim, adjust framing, rewrite hooks, and re-render watermark-free 1080p MP4s for free.
 - **Auto Post & Scheduler (`/publish`, `/schedule`, `/accounts`):** Connect YouTube, Instagram, and TikTok via your own OAuth apps with spaced daily limits.
 - **Campaign Automation (`/campaigns`):** Attach logos, watermarks, mentions, and `#ad` tags per streamer workspace.
-- **6 Free Creator Tools (`/tools`):** Earnings calculator, credits calculator, hashtag generator, hook generator, best time to post, and title checker — no sign-in required.
+- **6 Free Creator Tools (`/tools`):** Earnings calculator, credits calculator, hashtag generator, hook generator, best time to post, and title checker, with no sign-in required.
 - **Guides, Compare, FAQ & Changelog:** Full public resource pages built in (`/guides`, `/guides/[slug]`, `/compare`, `/faq`, `/changelog`).
 
 ---
@@ -101,4 +101,4 @@ If FFmpeg, a speech model, an AI API key, SMTP, or a platform OAuth credential i
 
 ## License
 
-Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [LICENSE](./LICENSE) for the full verbatim text.
+Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [LICENSE](./LICENSE) for the full verbatim text.

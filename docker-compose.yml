@@ -64,7 +64,7 @@ services:
       JOB_RUNNER: arq
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (32+ random bytes)}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
-      BACKEND_PUBLIC_URL: ${BACKEND_PUBLIC_URL:-http://localhost:3000}
+      BACKEND_PUBLIC_URL: ${BACKEND_PUBLIC_URL:-${FRONTEND_URL:-http://localhost:3000}}
       CORS_ORIGINS: ${FRONTEND_URL:-http://localhost:3000}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       DATA_DIR: /data
@@ -195,6 +195,7 @@ services:
           memory: "${WEB_MEMORY:-768M}"
     environment:
       API_BASE_URL: http://fireclip-api:${API_CONTAINER_PORT:-8000}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-${FRONTEND_URL:-http://localhost:3000}}
       # WEB_CONTAINER_PORT is the port inside the Compose network. WEB_PORT is
       # the optional host port. A proxy or Dokploy domain targets the container
       # port, not WEB_PORT.

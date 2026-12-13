@@ -26,7 +26,7 @@ export const GUIDES: GuideArticle[] = [
       {
         heading: "2. Combine loudness, chat spikes & transcript hooks",
         body: [
-          "Transcript-only clippers miss visual screams, clutches and sudden laughter. FireClip scores moments using audio peaks, pacing changes, and transcript hooks together — and shows a written reason for every score.",
+          "Transcript-only clippers miss visual screams, clutches and sudden laughter. FireClip scores moments using audio peaks, pacing changes, and transcript hooks together, and shows a written reason for every score.",
         ],
         bullets: [
           "Use 'Clip last 30s' during live hype moments",
@@ -127,10 +127,10 @@ export const GUIDES: GuideArticle[] = [
           "High-energy gaming & reaction streams thrive on Bounce, Hype or One word. Interviews, storytelling and founder podcasts read cleaner with Clean, Minimal or Box.",
         ],
         bullets: [
-          "Bounce — yellow active word pop for fast clips",
-          "Clean — lowercase editorial with orange underline",
-          "Fill — emerald highlight for business/money hooks",
-          "One word — giant centered word for maximum scroll-stop",
+          "Bounce: yellow active word pop for fast clips",
+          "Clean: lowercase editorial with orange underline",
+          "Fill: emerald highlight for business/money hooks",
+          "One word: giant centered word for maximum scroll-stop",
         ],
       },
     ],
@@ -146,7 +146,7 @@ export const GUIDES: GuideArticle[] = [
       {
         heading: "When self-hosting wins",
         body: [
-          "Self-hosting FireClip gives you full ownership of footage, zero watermarks, free re-renders, and the freedom to bring your own OpenAI, Anthropic, Gemini, Groq or local Ollama key — or run completely offline.",
+          "Self-hosting FireClip gives you full ownership of footage, zero watermarks, free re-renders, and the freedom to bring your own OpenAI, Anthropic, Gemini, Groq or local Ollama key, or run completely offline.",
         ],
       },
       {
